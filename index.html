@@ -357,10 +357,11 @@ details.rs{border-radius:10px;overflow:hidden}
 .revst i{display:block;height:100%;background:#2e7d32}
 .badge-ng3{background:#fde7e9;color:#a4262c;border:1px solid #f1bbbc;font-weight:700;border-radius:6px;padding:0 8px;margin-right:4px}.ngchips .dr{display:inline-flex;align-items:center;gap:6px;margin-left:6px}.ngchips input[type=date]{padding:5px 8px;border:1px solid #c9d3de;border-radius:8px;font:inherit}
 .notag{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.18);color:inherit;font:inherit;font-weight:700;border-radius:6px;padding:0 9px;cursor:pointer}.notag:hover{background:rgba(255,255,255,.35)}.bcard .notag{border-color:#9db6d1;background:#eef4fb;color:#1c4a7a}.bcard .notag:hover{background:#dbe9f7}
+.pausebox{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(236,241,247,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer}.pausebox .pz{text-align:center;padding:28px 44px;border-radius:18px;background:rgba(255,255,255,.75);box-shadow:0 10px 40px rgba(15,40,70,.18)}.pausebox .pt{font-size:40px;font-weight:700;color:#0b3d6b;letter-spacing:.08em}.pausebox .ps{margin-top:10px;color:#41566b;font-size:14px}
 </style>
 </head>
 <body>
-<div id="top"><span class="ttl">SC-300 模擬問題 ― Microsoft Identity and Access Administrator <span class="ver">v8.13</span></span><span class="sp"></span><span id="topR"></span></div>
+<div id="top"><span class="ttl">SC-300 模擬問題 ― Microsoft Identity and Access Administrator <span class="ver">v8.14</span></span><span class="sp"></span><span id="topR"></span></div>
 <div id="app"></div>
 
 <script>
@@ -2136,13 +2137,14 @@ function kbdClick(id){const b=document.getElementById(id);if(b&&!b.disabled){b.c
 function toggleKbHelp(){
  const o=document.getElementById('kh');if(o){o.remove();return;}
  const d=document.createElement('div');d.id='kh';d.className='modal';
- d.innerHTML=`<div class="box" style="max-width:520px"><div class="mh"><b>キーボード操作</b><button class="btn sm" onclick="document.getElementById('kh').remove()">閉じる (Esc)</button></div><div class="mb"><table class="kt"><tr><td><kbd>1</kbd>〜<kbd>9</kbd></td><td>選択肢を選ぶ(複数選択は切り替え)</td></tr><tr><td><kbd>Enter</kbd></td><td>解答 / 解答を表示 → 次の問題へ</td></tr><tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>前の問題 / 次の問題</td></tr><tr><td><kbd>M</kbd></td><td>見直しマークの切り替え</td></tr><tr><td><kbd>R</kbd></td><td>もう一度解く(問題集)</td></tr><tr><td><kbd>E</kbd></td><td>展示(Exhibit)を開く</td></tr><tr><td><kbd>S</kbd></td><td>解答を表示/隠す(演習モード)</td></tr><tr><td>問題 <b>No.</b>(クリック)</td><td>その問題の記録(正解・不正解の回数と解答履歴)を表示(問題集の見出し・一覧)</td></tr><tr><td><kbd>?</kbd></td><td>このヘルプの表示/非表示</td></tr></table><p class="note">メモ欄や検索窓に入力しているときは無効です。「問題集」は 1 問ずつ表示のときのみ使えます。</p></div></div>`;
+ d.innerHTML=`<div class="box" style="max-width:520px"><div class="mh"><b>キーボード操作</b><button class="btn sm" onclick="document.getElementById('kh').remove()">閉じる (Esc)</button></div><div class="mb"><table class="kt"><tr><td><kbd>1</kbd>〜<kbd>9</kbd></td><td>選択肢を選ぶ(複数選択は切り替え)</td></tr><tr><td><kbd>Enter</kbd></td><td>解答 / 解答を表示 → 次の問題へ</td></tr><tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>前の問題 / 次の問題</td></tr><tr><td><kbd>M</kbd></td><td>見直しマークの切り替え</td></tr><tr><td><kbd>R</kbd></td><td>もう一度解く(問題集)</td></tr><tr><td><kbd>E</kbd></td><td>展示(Exhibit)を開く</td></tr><tr><td><kbd>S</kbd></td><td>解答を表示/隠す(演習モード)</td></tr><tr><td>問題 <b>No.</b>(クリック)</td><td>その問題の記録(正解・不正解の回数と解答履歴)を表示(問題集の見出し・一覧)</td></tr><tr><td>⏸ 一時停止</td><td>試験モードのタイマーを止める(画面のどこかをクリックで再開)</td></tr><tr><td>🏁 リザルト</td><td>試験形式タブ: これまでの結果の一覧(表示・個別削除・間違えた問題の復習)</td></tr><tr><td><kbd>?</kbd></td><td>このヘルプの表示/非表示</td></tr></table><p class="note">メモ欄や検索窓に入力しているときは無効です。「問題集」は 1 問ずつ表示のときのみ使えます。</p></div></div>`;
  document.body.appendChild(d);
 }
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  const t=e.target,tag=t&&t.tagName;
  if((tag==='INPUT'&&t.type!=='radio'&&t.type!=='checkbox')||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;
+ if(document.getElementById('pausebox'))return;
  const kh=document.getElementById('kh');
  if(e.key==='Escape'){const rb=document.getElementById('recbox');if(rb){rb.remove();return;}if(kh){kh.remove();return;}if(S.modal!=null){S.modal=null;render();}return;}
  if(e.key==='?'){toggleKbHelp();e.preventDefault();return;}
@@ -2173,7 +2175,7 @@ document.addEventListener('keydown',e=>{
 
 function saveAttempt(items,t){
  const jaStem=q=>plain(Array.isArray(q.stem)?q.stem[0]:q.stem).slice(0,160);
- const rec={t:Date.now(),set:S.set,mode:S.mode,total:items.length,ok:items.filter(x=>x.ok).length,scaled:t.scaled,pass:t.scaled>=700,
+ const rec={t:Date.now(),set:S.set,mode:S.mode,keys:items.map(x=>x.q.key),ans:items.map(x=>{const a=S.ans[x.qi];return a===undefined?null:a;}),review:!!S.reviewOf,total:items.length,ok:items.filter(x=>x.ok).length,scaled:t.scaled,pass:t.scaled>=700,
   okIds:items.filter(x=>x.ok).map(x=>'No.'+x.q.no),
   wrong:items.filter(x=>!x.ok).map(x=>({id:'No.'+x.q.no,no:x.k+1,stem:jaStem(x.q),your:plain(userText(x.q,S.ans[x.qi])),correct:plain(correctText(x.q)),exp:plain(x.q.exp).slice(0,400)}))};
  const h=loadHist();h.unshift(rec);storeHist(h.slice(0,80));return rec;
@@ -2465,7 +2467,7 @@ function sanitizeRec(k,str){
  else if(k==='sc300_notes_v1')out=byQ(x=>typeof x==='string'&&x.trim()?x.slice(0,20000):null);
  else if(k==='sc300_history_v1'){
   if(!Array.isArray(v))return undefined;
-  out=v.slice(0,80).filter(h=>h&&typeof h==='object'&&typeof h.t==='number').map(h=>({t:_num(h.t),set:_str(h.set,20),mode:_str(h.mode,20),total:_num(h.total,1e4),ok:_num(h.ok,1e4),scaled:_num(h.scaled,1000),pass:!!h.pass,
+  out=v.slice(0,80).filter(h=>h&&typeof h==='object'&&typeof h.t==='number').map(h=>({t:_num(h.t),set:_str(h.set,20),mode:_str(h.mode,20),total:_num(h.total,1e4),ok:_num(h.ok,1e4),scaled:_num(h.scaled,1000),pass:!!h.pass,keys:Array.isArray(h.keys)?h.keys.slice(0,200).map(x=>_str(x,40)):undefined,ans:Array.isArray(h.ans)?h.ans.slice(0,200).map(x=>{const ok=y=>y===null||['number','boolean'].includes(typeof y);return ok(x)?x:(Array.isArray(x)&&x.length<30&&x.every(ok)?x:null);}):undefined,review:!!h.review,
    okIds:Array.isArray(h.okIds)?h.okIds.slice(0,1000).map(x=>_str(x,20)):[],
    wrong:Array.isArray(h.wrong)?h.wrong.slice(0,1000).map(w=>({id:_str(w&&w.id,20),no:_num(w&&w.no,1e4),stem:_str(w&&w.stem,400),your:_str(w&&w.your,2000),correct:_str(w&&w.correct,2000),exp:_str(w&&w.exp,2000)})):[]}));
  }
@@ -2569,7 +2571,7 @@ const statOf=q=>{const e=loadStat()[q.key];return e?e.r:'new';};
 const FILTERS=[['all','全問(完全ランダム)'],['unok','未正解(未回答+不正解)'],['new','未回答のみ'],['ng','不正解のみ'],['ok','正解済みのみ'],['split','意見が割れている問題']];
 const passFilter=(q,f)=>f==='all'||(f==='split'&&!!q.split)||(f==='new'&&statOf(q)==='new')||(f==='ng'&&statOf(q)==='ng')||(f==='unok'&&statOf(q)!=='ok')||(f==='ok'&&statOf(q)==='ok');
 function pickSet(){
- let a=ALLARR.filter(q=>passFilter(q,S.filter));
+ let a=ALLARR.filter(q=>passFilter(q,S.filter)&&!(exUnclear()&&isUnclear(q)));
  if(S.set==='rand'){
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   if(S.count>=20){
@@ -2603,7 +2605,7 @@ function start(){
  S.left=S.mins*60;
  clearInterval(S.timer);
  if(S.mode==='exam'){S.timer=setInterval(tick,1000);}
- S.startedAt=Date.now();S.screen='q';S.saved=false;render();
+ S.reviewOf=null;S.viewT=null;S.paused=false;S.startedAt=Date.now();S.screen='q';S.saved=false;render();
 }
 const PKEY='sc300_progress_v1';
 function persist(){
@@ -2634,6 +2636,29 @@ function tick(){
  if(S.left%10===0)persist();
  if(S.left<=0){finish();}
 }
+/* ---- v8.14: リザルト一覧・間違えた問題の復習・一時停止・明確な回答のない割れ問題の除外 ---- */
+function exUnclear(){if(S.exUnclear===undefined){try{S.exUnclear=localStorage.getItem('sc300_exunclear')==='1';}catch(e){S.exUnclear=false;}}return !!S.exUnclear;}
+function setExUnclear(v){S.exUnclear=!!v;try{localStorage.setItem('sc300_exunclear',v?'1':'');}catch(e){}render();}
+const isUnclear=q=>{if(!q.split)return false;const ent=Object.entries(q.votes||{}).sort((a,b)=>b[1]-a[1]);if(!ent.length)return false;const tot=ent.reduce((a,c)=>a+c[1],0),L='ABCDEFGH';let my=null;if(q.type==='single')my=L[q.ans];else if(q.type==='multi')my=q.ans.map(i=>L[i]).sort().join('');return ent[0][1]/tot<0.6||(my!==null&&my!==ent[0][0]);};
+function openResults(){clearInterval(S.timer);S.viewT=null;S.screen='results';render();window.scrollTo(0,0);}
+function delResult(t){if(!confirm('この結果を削除しますか?(元に戻せません)'))return;storeHist(loadHist().filter(r=>r.t!==t));render();}
+function viewResult(t){const r=loadHist().find(x=>x.t===t);if(!r)return;
+ if(Array.isArray(r.keys)&&r.keys.length&&r.keys.every(k=>ALLQ[k])){
+  Q=r.keys.map(k=>ALLQ[k]);S.order=Q.map((q,i)=>i);S.ans={};(r.ans||[]).forEach((a,i)=>{if(a!==null&&a!==undefined)S.ans[i]=a;});
+  S.real=false;S.mode=r.mode==='exam'?'exam':'practice';S.result=totals();S.saved=true;S.viewT=t;S.reviewOf=null;FILTER='all';clearInterval(S.timer);S.screen='result';render();window.scrollTo(0,0);
+ }else{alert('この結果は以前の版で記録されたため、間違えた問題の一覧だけを表示します。');S.histIdx=loadHist().findIndex(x=>x.t===t);S.screen='histDetail';render();window.scrollTo(0,0);}
+}
+function renderResults(app){const h=loadHist();
+ app.innerHTML=`<div class="center" style="max-width:960px"><h1>🏁 リザルト</h1><p class="note">試験形式で採点した回の結果です(最大 80 回)。行を押すと、その回の結果画面を表示します。「削除」でその回の結果だけを消せます。</p>
+ ${h.length?`<table class="rv"><tr><th>日時</th><th>種類</th><th>スコア</th><th>正解数</th><th>判定</th><th></th></tr>${h.map(r=>`<tr class="click" onclick="viewResult(${r.t})"><td>${fdate(r.t)}</td><td>${r.review?'復習':(r.mode==='exam'?'試験モード':'演習モード')}</td><td><b style="color:${r.pass?'var(--ok)':'var(--ng)'}">${r.scaled}</b> / 1000</td><td>${r.ok} / ${r.total}</td><td>${r.pass?'<b class="mark-ok">合格</b>':'<b class="mark-ng">不合格</b>'}</td><td style="text-align:right;white-space:nowrap"><button class="btn sm" onclick="event.stopPropagation();viewResult(${r.t})">表示</button> <button class="btn sm" style="border-color:#c4314b;color:#c4314b" onclick="event.stopPropagation();delResult(${r.t})">削除</button></td></tr>`).join('')}</table>`:'<p>まだ結果がありません。試験形式で採点すると、ここに表示されます。</p>'}
+ <p style="text-align:right"><button class="btn pri" onclick="goExam()">試験形式に戻る</button></p></div>`;}
+function reviewWrong(){const qs=[];S.order.forEach(i=>{const q=Q[i];const [e,m]=score(q,S.ans[i]);if(e!==m)qs.push(q);});if(!qs.length)return;
+ Q=qs;S.real=false;S.mode='practice';S.order=Q.map((q,i)=>i);S.pos=0;S.ans={};S.marks={};S.locked={};S.reveal={};S.sel=null;S.selPool=null;S.result=null;S.viewT=null;S.reviewOf=Date.now();S.paused=false;clearInterval(S.timer);S.startedAt=Date.now();S.screen='q';S.saved=false;render();window.scrollTo(0,0);}
+function pauseExam(){if(S.mode!=='exam')return;clearInterval(S.timer);S.timer=null;S.paused=true;persist();
+ let o=document.getElementById('pausebox');if(o)o.remove();o=document.createElement('div');o.id='pausebox';o.className='pausebox';
+ o.innerHTML='<div class="pz"><div class="pt">⏸ 一時停止中</div><div class="ps">画面のどこかをクリックすると再開します(残り時間 '+fmt(S.left)+')</div></div>';
+ o.onclick=resumeExam;document.body.appendChild(o);}
+function resumeExam(){const o=document.getElementById('pausebox');if(o)o.remove();if(!S.paused)return;S.paused=false;clearInterval(S.timer);if(S.mode==='exam'&&['q','review','seriesIntro','confirmEnd'].includes(S.screen))S.timer=setInterval(tick,1000);}
 const fmt=s=>{s=Math.max(0,s);const m=Math.floor(s/60),x=s%60;return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');};
 
 /* ============================== 描画 ============================== */
@@ -2648,7 +2673,7 @@ function render(){
  let h='';
  const tl=(S.mode==='exam'&&S.screen!=='result')?'<span id="timer">'+fmt(S.left)+'</span>':'';
  const lg=(S.screen!=='result'&&S.screen!=='history'&&S.screen!=='histDetail')?'<button class="btn sm" onclick="toggleLang()">'+(S.lang==='ja'?'English':'日本語')+'</button>':'';
- top.innerHTML=tl+' '+lg+((S.screen==='q'||S.screen==='review'||S.screen==='seriesIntro'||S.screen==='confirmEnd')?' <button class="btn sm" style="border-color:#a4262c;color:#a4262c" onclick="abortTest()">採点せず中止して最初に戻る</button>':'');
+ top.innerHTML=tl+' '+(S.mode==='exam'&&['q','review','seriesIntro','confirmEnd'].includes(S.screen)?'<button class="btn sm" onclick="pauseExam()" title="タイマーを一時停止します">⏸ 一時停止</button> ':'')+lg+((S.screen==='q'||S.screen==='review'||S.screen==='seriesIntro'||S.screen==='confirmEnd')?' <button class="btn sm" style="border-color:#a4262c;color:#a4262c" onclick="abortTest()">採点せず中止して最初に戻る</button>':'');
  if(S.screen==='q')renderQ(app);
  else if(S.screen==='review')renderReview(app);
  else if(S.screen==='seriesIntro')renderSeriesIntro(app);
@@ -2656,13 +2681,14 @@ function render(){
  else if(S.screen==='confirmEnd')renderConfirmEnd(app);
  else if(S.screen==='history')renderHistory(app);
  else if(S.screen==='histDetail')renderHistDetail(app);
+ else if(S.screen==='results')renderResults(app);
  renderModal();
 }
 function toggleLang(){S.lang=S.lang==='ja'?'en':'ja';render();}
 
 function setSel(k){S.set=k;S.mins=Math.max(5,Math.round((k==='rand'?S.count:poolCount(S.filter))*1.7));render();}
 function setFilter(f){S.filter=f;S.mins=Math.max(5,Math.round((S.set==='rand'?Math.min(S.count,poolCount(f)):poolCount(f))*1.7));render();}
-function poolCount(f){return curArr().filter(q=>passFilter(q,f)).length;}
+function poolCount(f){return curArr().filter(q=>passFilter(q,f)&&!(exUnclear()&&isUnclear(q))).length;}
 function ctlCount(){
  const n=poolCount(S.filter);
  if(S.set==='mix'){const opts=[];for(let c=10;c<=50;c+=5)opts.push(c);if(!opts.includes(S.count))S.count=20;
@@ -2682,9 +2708,10 @@ function renderStart(app,top){
  const nRun=Math.min(S.count,nPool);
  const sel=`<select onchange="setFilter(this.value)" style="padding:8px 12px;border:1px solid #c9d3de;border-radius:9px;font:inherit;background:#fff;min-width:260px">${FILTERS.map(([k,l])=>`<option value="${k}" ${S.filter===k?'selected':''}>${l}(${poolCount(k)} 問)</option>`).join('')}</select>`;
  app.innerHTML=homeShell('exam',`<p class="desc">全 ${ALLARR.length} 問から、条件に合う問題をランダムに抽出して<b>試験形式</b>で出題します。<b>演習モード</b>(1 問ずつ解答・解説を確認)と<b>試験モード</b>(タイマー・見直し・最後に採点結果)を選べます。正解/不正解の記録は「問題集」とは別に保存されます。</p>
+  <div style="display:flex;justify-content:flex-end;margin:-4px 0 10px"><button class="btn" onclick="openResults()" title="これまでの採点結果の一覧">🏁 リザルト(${loadHist().length})</button></div>
   <div class="stack"><i class="s-ok" style="width:${pct(sm.ok)}%"></i><i class="s-ng" style="width:${pct(sm.ng)}%"></i><i class="s-new" style="width:${pct(sm.nw)}%"></i></div>
   <div class="legend"><span><i class="dot" style="background:var(--ok)"></i>正解 <b>${sm.ok}</b></span><span><i class="dot" style="background:var(--ng)"></i>不正解 <b>${sm.ng}</b></span><span><i class="dot" style="background:#c3cad2"></i>未回答 <b>${sm.nw}</b></span><span style="color:var(--sub)">試験形式での記録</span></div>
-  <div class="sec-t">出題する問題の条件</div><div>${sel}</div>
+  <div class="sec-t">出題する問題の条件</div><div>${sel}</div><div style="margin-top:8px"><label class="mkl" style="margin-left:0"><input type="checkbox" ${exUnclear()?'checked':''} onchange="setExUnclear(this.checked)"> 意見が割れていて明確な回答のない問題を除外する(${ALLARR.filter(isUnclear).length} 問)</label><div class="note" style="margin:2px 0 0 24px">コミュニティ投票が割れていて、最多票が 6 割未満、または最多票と本アプリの解答が一致しない問題を除外します。割れていても答えが明確な問題(最多票が 6 割以上で解答と一致)は除外しません。</div></div>
   <div class="sec-t">出題数</div><div class="slider"><input type="range" min="10" max="70" step="5" value="${S.count}" oninput="S.count=+this.value;document.getElementById('cv').textContent=this.value;document.getElementById('rn').textContent=Math.min(+this.value,${nPool});" onchange="S.mins=Math.max(5,Math.round(Math.min(S.count,${nPool})*1.7));render()"><span class="sv"><b id="cv">${S.count}</b> 問</span></div><div class="note">条件に合う ${nPool} 問から、完全ランダムに抽出します${nPool<S.count?'(出題数に満たないため全て出題します)':''}。</div>${S.count>=20?`<div class="note" style="margin-top:4px">📋 20 問以上では<b>本番に近い構成</b>で出題します: セクション 1 ケース スタディ(1 事例・最大 5 問)→ セクション 2 単独問題(確認画面あり)→ セクション 3 シリーズ問題。<b>試験モードでは</b>、ケース スタディとシリーズ問題は回答して進むと戻れません(シリーズは確認画面にも表示されません)。</div>`:''}
   <div class="row2" style="margin-top:6px">
    <div><div class="sec-t">モード</div><div class="seg"><button class="${S.mode==='practice'?'on':''}" onclick="S.mode='practice';render()">演習モード</button><button class="${S.mode==='exam'?'on':''}" onclick="S.mode='exam';render()">試験モード</button></div>
@@ -2857,8 +2884,9 @@ function renderResult(app){
  app.innerHTML=`<div class="center" style="max-width:940px"><h1>試験結果</h1>
  <div class="score ${pass?'pass':'fail'}">${t.scaled} <span style="font-size:18px">/ 1000</span></div>
  <p><b style="color:${pass?'var(--ok)':'var(--ng)'}">${pass?'合格(700 点以上)':'不合格(合格ライン 700 点)'}</b> ― 完全正解 ${nOK} / ${items.length} 問、獲得ポイント ${t.e} / ${t.m}</p>
- <p class="note">※スコアは概算です(実際の Microsoft の配点・スケーリングとは異なります)。<br>✔ この回の結果(間違えた問題と選んだ回答)を履歴に記録しました。 <a href="#" onclick="S.homeTab='exam';S.histTab='exam';S.screen='history';render();return false">履歴を見る</a></p>
- <p><button class="btn ${FILTER==='all'?'pri':''}" onclick="FILTER='all';render()">すべて</button> <button class="btn ${FILTER==='ng'?'pri':''}" onclick="FILTER='ng';render()">間違えた問題のみ(${items.length-nOK})</button> <button class="btn" style="float:right" onclick="goExam()">試験形式に戻る</button></p>
+ <p class="note">※スコアは概算です(実際の Microsoft の配点・スケーリングとは異なります)。<br>${S.viewT?'📄 '+fdate(S.viewT)+' の結果を表示しています。':'✔ この回の結果を記録しました。'} <a href="#" onclick="openResults();return false">リザルト一覧を見る</a></p>
+ <p><button class="btn pri" onclick="reviewWrong()" ${nOK<items.length?'':'disabled'}>✎ 間違えた問題を復習(${items.length-nOK} 問)</button> <span class="note">この回で間違えた問題だけを演習モードで解き直します。</span></p>
+ <p><button class="btn ${FILTER==='all'?'pri':''}" onclick="FILTER='all';render()">すべて</button> <button class="btn ${FILTER==='ng'?'pri':''}" onclick="FILTER='ng';render()">間違えた問題のみ(${items.length-nOK})</button> <button class="btn" style="float:right" onclick="goExam()">試験形式に戻る</button>${S.viewT?'<button class="btn" style="float:right;margin-right:6px" onclick="openResults()">‹ リザルト一覧</button>':''}</p>
  ${list.map(x=>`<details class="rs"><summary><span class="${x.ok?'mark-ok':'mark-ng'}">${x.ok?'✔':'✘'}</span> 問題 ${x.k+1} <span class="note">(No.${x.q.no}${x.q.series?'・シリーズ':''} / ${x.e}/${x.m} 点)</span></summary><div class="in">
  ${x.q.exhibits?x.q.exhibits.map(ex=>`<details><summary style="cursor:pointer;color:var(--blue)">📎 ${ex.t}</summary>${exH(ex)}</details>`).join(''):''}
  <div>${tx(x.q.stem)}</div><div class="ans-box ${x.ok?'ok':'ng'}"><div><b>あなたの回答:</b><br>${userText(x.q,S.ans[x.qi])}</div><div style="margin-top:8px"><b>正解:</b><br>${correctText(x.q)}</div><div style="margin-top:8px"><b>解説:</b> ${x.q.exp}</div></div></div></details>`).join('')}
