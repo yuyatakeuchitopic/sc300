@@ -361,7 +361,7 @@ details.rs{border-radius:10px;overflow:hidden}
 </style>
 </head>
 <body>
-<div id="top"><span class="ttl">SC-300 模擬問題 ― Microsoft Identity and Access Administrator <span class="ver">v8.14</span></span><span class="sp"></span><span id="topR"></span></div>
+<div id="top"><span class="ttl">SC-300 模擬問題 ― Microsoft Identity and Access Administrator <span class="ver">v9</span></span><span class="sp"></span><span id="topR"></span></div>
 <div id="app"></div>
 
 <script>
@@ -2571,7 +2571,7 @@ const statOf=q=>{const e=loadStat()[q.key];return e?e.r:'new';};
 const FILTERS=[['all','全問(完全ランダム)'],['unok','未正解(未回答+不正解)'],['new','未回答のみ'],['ng','不正解のみ'],['ok','正解済みのみ'],['split','意見が割れている問題']];
 const passFilter=(q,f)=>f==='all'||(f==='split'&&!!q.split)||(f==='new'&&statOf(q)==='new')||(f==='ng'&&statOf(q)==='ng')||(f==='unok'&&statOf(q)!=='ok')||(f==='ok'&&statOf(q)==='ok');
 function pickSet(){
- let a=ALLARR.filter(q=>passFilter(q,S.filter)&&!(exUnclear()&&isUnclear(q)));
+ let a=ALLARR.filter(q=>passFilter(q,S.filter)&&!(exUnclear()&&isUnclear(q))&&domOK(q));
  if(S.set==='rand'){
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   if(S.count>=20){
@@ -2688,7 +2688,16 @@ function toggleLang(){S.lang=S.lang==='ja'?'en':'ja';render();}
 
 function setSel(k){S.set=k;S.mins=Math.max(5,Math.round((k==='rand'?S.count:poolCount(S.filter))*1.7));render();}
 function setFilter(f){S.filter=f;S.mins=Math.max(5,Math.round((S.set==='rand'?Math.min(S.count,poolCount(f)):poolCount(f))*1.7));render();}
-function poolCount(f){return curArr().filter(q=>passFilter(q,f)&&!(exUnclear()&&isUnclear(q))).length;}
+/* ---- v9: 試験形式の分野で絞り込む / 演習モードの解答後メモ(ExtraV1.1 から移植) ---- */
+const DOMSTR='1111111111111111311111112143313123344341243131342133434222312413321331311111333313331314234322241133322242112234342124411222411143132333222132313222223423333313331233142411311344143443343413241112214113341314433333231332341113114111312244241444414441323244344322222111422222222222224232333333333331444444444444';
+const DOMN={1:'ユーザー ID の実装と管理',2:'認証とアクセス管理の実装',3:'ワークロード ID の計画と実装',4:'ID ガバナンスの計画と自動化'};
+const DOMW={1:'20〜25%',2:'25〜30%',3:'20〜25%',4:'20〜25%'};
+const domOf=q=>+DOMSTR[q.no-1]||1;
+function getDoms(){if(!Array.isArray(S.doms)){let a=[];try{a=JSON.parse(localStorage.getItem('sc300_doms')||'[]');}catch(e){}S.doms=Array.isArray(a)?a.filter(x=>[1,2,3,4].includes(x)):[];}return S.doms;}
+function togDom(d,on){const a=getDoms().filter(x=>x!==d);if(on)a.push(d);S.doms=a.sort();try{localStorage.setItem('sc300_doms',JSON.stringify(S.doms));}catch(e){}S.mins=Math.max(5,Math.round(Math.min(S.count,poolCount(S.filter))*1.7));render();}
+const domOK=q=>{const a=getDoms();return !a.length||a.includes(domOf(q));};
+function tMemo(qi){const k=Q[qi].key;return `<div class="memobox" style="margin-top:12px"><div style="font-weight:600;margin-bottom:4px">📝 メモ <span class="note" style="font-weight:400">(問題集のメモと共用です。入力すると自動で保存されます)</span></div><textarea id="tmemo${qi}" class="memo" oninput="saveMemo(${qi},this.value)" placeholder="この問題のメモ(正解の理由を自分の言葉で書いておくと効果的です)">${esc(getNotes()[k]||'')}</textarea></div>`;}
+function poolCount(f){return curArr().filter(q=>passFilter(q,f)&&!(exUnclear()&&isUnclear(q))&&domOK(q)).length;}
 function ctlCount(){
  const n=poolCount(S.filter);
  if(S.set==='mix'){const opts=[];for(let c=10;c<=50;c+=5)opts.push(c);if(!opts.includes(S.count))S.count=20;
@@ -2712,6 +2721,7 @@ function renderStart(app,top){
   <div class="stack"><i class="s-ok" style="width:${pct(sm.ok)}%"></i><i class="s-ng" style="width:${pct(sm.ng)}%"></i><i class="s-new" style="width:${pct(sm.nw)}%"></i></div>
   <div class="legend"><span><i class="dot" style="background:var(--ok)"></i>正解 <b>${sm.ok}</b></span><span><i class="dot" style="background:var(--ng)"></i>不正解 <b>${sm.ng}</b></span><span><i class="dot" style="background:#c3cad2"></i>未回答 <b>${sm.nw}</b></span><span style="color:var(--sub)">試験形式での記録</span></div>
   <div class="sec-t">出題する問題の条件</div><div>${sel}</div><div style="margin-top:8px"><label class="mkl" style="margin-left:0"><input type="checkbox" ${exUnclear()?'checked':''} onchange="setExUnclear(this.checked)"> 意見が割れていて明確な回答のない問題を除外する(${ALLARR.filter(isUnclear).length} 問)</label><div class="note" style="margin:2px 0 0 24px">コミュニティ投票が割れていて、最多票が 6 割未満、または最多票と本アプリの解答が一致しない問題を除外します。割れていても答えが明確な問題(最多票が 6 割以上で解答と一致)は除外しません。</div></div>
+  <div class="sec-t">分野で絞り込む <span class="note" style="font-weight:400">(公式の練習評価で弱かった分野を選んで練習できます。何も選ばなければ全分野から出題)</span></div><div style="display:flex;flex-direction:column;gap:4px">${[1,2,3,4].map(d=>`<label class="mkl" style="margin-left:0"><input type="checkbox" ${getDoms().includes(d)?'checked':''} onchange="togDom(${d},this.checked)"> ${d}. ${DOMN[d]}(${DOMW[d]}) <span class="note">${ALLARR.filter(q=>domOf(q)===d).length} 問</span></label>`).join('')}</div><div class="note" style="margin-top:2px">分野は試験の「測定スキル」の 4 分野です。各問題の分野は、本アプリが問題文と解説から推定して割り当てたもので、公式の分類ではありません。</div>
   <div class="sec-t">出題数</div><div class="slider"><input type="range" min="10" max="70" step="5" value="${S.count}" oninput="S.count=+this.value;document.getElementById('cv').textContent=this.value;document.getElementById('rn').textContent=Math.min(+this.value,${nPool});" onchange="S.mins=Math.max(5,Math.round(Math.min(S.count,${nPool})*1.7));render()"><span class="sv"><b id="cv">${S.count}</b> 問</span></div><div class="note">条件に合う ${nPool} 問から、完全ランダムに抽出します${nPool<S.count?'(出題数に満たないため全て出題します)':''}。</div>${S.count>=20?`<div class="note" style="margin-top:4px">📋 20 問以上では<b>本番に近い構成</b>で出題します: セクション 1 ケース スタディ(1 事例・最大 5 問)→ セクション 2 単独問題(確認画面あり)→ セクション 3 シリーズ問題。<b>試験モードでは</b>、ケース スタディとシリーズ問題は回答して進むと戻れません(シリーズは確認画面にも表示されません)。</div>`:''}
   <div class="row2" style="margin-top:6px">
    <div><div class="sec-t">モード</div><div class="seg"><button class="${S.mode==='practice'?'on':''}" onclick="S.mode='practice';render()">演習モード</button><button class="${S.mode==='exam'?'on':''}" onclick="S.mode='exam';render()">試験モード</button></div>
@@ -2736,7 +2746,7 @@ function renderQ(app){
  if(q.type==='multi')body+=`<p class="note">${q.pick?q.pick+' つ選択してください。':''}${q.pt?tx(NOTE_PT):''}</p>`;
  else if(q.pt&&q.type!=='multi')body+=`<p class="note">${tx(NOTE_PT)}</p>`;
  body+=inputHTML(q,qi,a,lk);
- if(S.mode==='practice'&&S.reveal[qi])body+=answerBox(q,a);
+ if(S.mode==='practice'&&S.reveal[qi])body+=answerBox(q,a)+tMemo(qi);
  const isLast=S.pos===S.order.length-1;
  const inSeries=!!q.series;
  let prevDis=S.pos===0||(S.mode==='exam'&&(inSeries||(S.pos>0&&!!S.locked[S.order[S.pos-1]])));
